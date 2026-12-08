@@ -1,0 +1,98 @@
+{
+  "name": "css-flex",
+  "displayName": "CSS Flex",
+  "description": "Visual Flexbox editor for CSS, SCSS and LESS, right inside VS Code.",
+  "version": "0.0.1",
+  "publisher": "paizpurua",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1E1E2E",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paizpurua/css-flex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/paizpurua/css-flex/issues"
+  },
+  "homepage": "https://github.com/paizpurua/css-flex#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "flexbox",
+    "css",
+    "scss",
+    "less",
+    "visual",
+    "editor"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cssFlex.openVisualEditor",
+        "title": "Flexbox: Open Visual Editor"
+      },
+      {
+        "command": "cssFlex.openVisualEditorAt",
+        "title": "Flexbox: Open Visual Editor at Rule"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cssFlex.openVisualEditor",
+          "when": "cssFlex.inFlexRule && (editorLangId == css || editorLangId == scss || editorLangId == less)",
+          "group": "navigation@100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "cssFlex.openVisualEditorAt",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CSS Flex",
+      "properties": {
+        "cssFlex.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show an \"Open Flexbox editor\" lens above each Flexbox rule in CSS, SCSS and LESS files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p . && npm run build:webview",
+    "build:webview": "esbuild src/webview/ui/main.ts --bundle --outfile=out/webview/main.js --format=iife --platform=browser --target=es2022 --sourcemap",
+    "typecheck:webview": "tsc -p tsconfig.webview.json --noEmit",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && npm run typecheck:webview && node --test \"out/test/**/*.test.js\"",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "postcss": "^8.5.0",
+    "postcss-less": "^6.0.0",
+    "postcss-scss": "^4.0.9"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.4.0"
+  }
+}
