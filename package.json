@@ -1,5 +1,5 @@
 {
-  "name": "css-flex",
+  "name": "cssflex",
   "displayName": "CSS Flex",
   "description": "Visual Flexbox editor for CSS, SCSS and LESS, right inside VS Code.",
   "version": "0.0.1",
